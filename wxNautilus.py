@@ -1,9 +1,9 @@
 #! python3
-"""The frontend of Graph and Plug manager
+"""The frontend of Graph and Plug manager.
 """
 __version__ = "1.3"
 __author__ = "Kazuya O'moto <komoto@jeol.co.jp>"
-__copyright__ = "Copyright (c) 2018-2024"
+__copyright__ = "Copyright (c) 2018-2026"
 __license__ = """\
 This program is under MIT license
 see https://opensource.org/licenses/MIT
@@ -21,32 +21,18 @@ from mwx.graphman import Frame
 
 
 class MainFrame(Frame):
-    """the Frontend of Graph and Plug manager
+    """Frontend of Graph and Plug manager.
     """
-    Name = "wxpyNautilus"
-
-    def About(self):
-        info = wx.adv.AboutDialogInfo()
-        info.Name = self.Name
-        info.Version = __version__
-        info.Copyright = __copyright__ +' '+ __author__
-        info.License = __license__
-        info.Description = __doc__
-        info.Developers = []
-        info.DocWriters = []
-        info.Artists = []
-        info.SetWebSite("https://github.com/komoto48g")
-        wx.adv.AboutBox(info)
-
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         
+        HOME = os.path.dirname(__file__)
         self.SetIcon(submarine.GetIcon())
         
-        HOME = os.path.dirname(__file__)
+        ## Import siteinit module.
         for f in [
-                HOME,   # Add ~/ to import si:home
-                '',     # Add ./ to import si:local first
+                HOME,  # Add ~/ to import si:home
+                '',    # Add ./ to import si:local first
                 ]:
             if f not in sys.path:
                 sys.path.insert(0, f)
@@ -57,11 +43,26 @@ class MainFrame(Frame):
         else:
             print(f"Executing {si.__file__!r}")
             si.init_mainframe(self)
+        
+        ## Import debut module.
         try:
             import debut
             debut.stylus(self.shellframe)
         except ImportError:
             pass
+
+    def About(self):
+        info = wx.adv.AboutDialogInfo()
+        info.Name = os.path.basename(__file__)[:-3]
+        info.Version = __version__
+        info.Copyright = __copyright__ +' '+ __author__
+        info.License = __license__
+        info.Description = __doc__
+        info.Developers = []
+        info.DocWriters = []
+        info.Artists = []
+        info.SetWebSite("https://github.com/komoto48g")
+        wx.adv.AboutBox(info)
 
 
 submarine = PyEmbeddedImage(
