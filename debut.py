@@ -311,7 +311,7 @@ def stylus(self):
 ## Main program.
 ## --------------------------------
 quote_unqoute = """
-    Anything one man can imagine, other man can make real.
+    Anything one man can imagine, other men can make real.
     --- Jules Verne (1828--1905)
 """
 

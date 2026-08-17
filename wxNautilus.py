@@ -1,7 +1,7 @@
 #! python3
 """The frontend of Graph and Plug manager.
 """
-__version__ = "1.3"
+__version__ = "1.4rc"
 __author__ = "Kazuya O'moto <komoto@jeol.co.jp>"
 __copyright__ = "Copyright (c) 2018-2026"
 __license__ = """\
@@ -37,7 +37,7 @@ class MainFrame(Frame):
             if f not in sys.path:
                 sys.path.insert(0, f)
         try:
-            si = __import__('siteinit')
+            si = __import__("siteinit")
         except ImportError:
             print("- No siteinit file.")
         else:
