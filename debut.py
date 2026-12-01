@@ -287,11 +287,8 @@ def stylus(self):
         except Exception:
             pass
 
-    @self.define_key('S-f5', load=True)
     @self.define_key('f5')
-    def eval_buffer(evt, load=False):
-        if load:
-            self.current_editor.load_buffer()
+    def eval_buffer():
         self.current_editor.buffer.exec_region()
 
     @self.define_key('C-x f11', win=self.ghost)

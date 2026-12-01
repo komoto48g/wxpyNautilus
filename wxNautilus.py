@@ -37,12 +37,13 @@ class MainFrame(Frame):
             if f not in sys.path:
                 sys.path.insert(0, f)
         try:
-            si = __import__("siteinit")
+            import siteinit as si
         except ImportError:
             print("- No siteinit file.")
         else:
             print(f"Executing {si.__file__!r}")
             si.init_mainframe(self)
+            self.si = si
         
         ## Import debut module.
         try:
@@ -50,6 +51,9 @@ class MainFrame(Frame):
             debut.stylus(self.shellframe)
         except ImportError:
             pass
+        
+        ## Window layout.
+        self.histogram.modeline.Show()
 
     def About(self):
         info = wx.adv.AboutDialogInfo()
